@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-lang="en"
+      data-title-ru="Mixed Kiwiberries"
+      data-title-en="Mixed Kiwiberries"
+      data-title-de="Mixed Kiwiberries">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mixed Kiwiberries: portfolio</title>
+  <meta name="description" content="Сайт-визитка: опыт, образование, навыки и контакты. RU / EN / DE.">
+  <meta name="theme-color" content="#1c1c1c">
+  <!-- язык выбирается до отрисовки (по умолчанию английский — см. data-lang у <html>), чтобы текст не мигал -->
+  <script>
+    (function () {
+      var l = new URLSearchParams(location.search).get('lang');
+      try { l = l || localStorage.getItem('lang'); } catch (e) {}
+      if (l === 'ru' || l === 'en' || l === 'de') { document.documentElement.dataset.lang = l; document.documentElement.lang = l; }
+    })();
+  </script>
+  <!-- иконка вкладки нарисована кодом (svg) -->
+  <!-- иконка сайта — тот же пиксельный котик, что у имени: чёрный на голубом -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25' shape-rendering='crispEdges'%3E%3Crect width='25' height='25' rx='5' fill='%230cc8e8'/%3E%3Cpath d='M6 7h1v1h-1zM7 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM4 10h1v1h-1zM20 10h1v1h-1zM4 11h1v1h-1zM20 11h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM21 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1z' fill='%23111111'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/Metanart.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/HomeVideo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!--
+    ПЕРЕВОДЫ. Любой текст записан трижды подряд:
+      <span lang="ru">…</span><span lang="en">…</span><span lang="de">…</span>
+    Показывается только тот, что совпадает с выбранным языком.
+    Добавляешь новый текст — добавь все три варианта (или один, если текст одинаковый на всех языках:
+    тогда просто пиши без lang).
+  -->
+
+  <!-- ФОН: одна сетка, видимая через несколько радиальных «окон» (настройки — в css, раздел 4) -->
+  <div class="texture" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glow"></div>
+    <canvas class="life"></canvas>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ШАПКА -->
+    <header class="topbar glass label">
+      <span class="topbar__spacer" aria-hidden="true"></span>
+      <!-- надпись по центру; <wbr> — места, где она может переноситься на узком экране -->
+      <span class="topbar__status" aria-live="polite">
+        <span class="topbar__text"><span lang="ru">открыта_<wbr>к_<wbr>проектам-<wbr>смешанныйкив.html</span><span lang="en">open_<wbr>to_<wbr>projects-<wbr>mixedkiw.html</span><span lang="de">offen_<wbr>für_<wbr>projekte-<wbr>mixedkiw.html</span></span>
+        <span class="topbar__note" hidden></span>
+      </span>
+      <!-- КНОПКИ вместо трёх точек (цвета те же: белая, серая, голубая).
+           Подписи для каждого языка — в data-label-*; сообщения после нажатия — в data-done-* -->
+      <nav class="topbar__actions">
+        <a class="act act--white" data-act="pdf" href="files/resume-pm-en.pdf"
+           data-label-ru="скачать резюме (2 pdf, a4)" data-label-en="download résumé (2 pdf, a4)" data-label-de="lebenslauf herunterladen (2 pdf, a4)"
+           data-file-pm-ru="Фролова_Полина_резюме_(проджект-менеджер).pdf" data-file-art-ru="Фролова_Полина_резюме_(художник).pdf"
+           data-file-pm-en="Frolova_Polina_resume_(project-manager).pdf" data-file-art-en="Frolova_Polina_resume_(artist).pdf"
+           data-file-pm-de="Frolova_Polina_Lebenslauf_(Projektmanagerin).pdf" data-file-art-de="Frolova_Polina_Lebenslauf_(Künstlerin).pdf">
+          <svg class="px-ico" viewBox="0 0 8 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/></svg>
+        </a>
+        <button class="act act--grey" type="button" data-act="top"
+           data-label-ru="наверх" data-label-en="back to top" data-label-de="nach oben"
+           data-down-ru="вниз" data-down-en="scroll down" data-down-de="nach unten">
+          <svg class="px-ico" viewBox="0 0 8 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/></svg>
+        </button>
+        <button class="act act--cyan" type="button" data-act="copy"
+           data-label-ru="скопировать ссылку" data-label-en="copy link" data-label-de="link kopieren"
+           data-done-ru="ссылка_скопирована.txt" data-done-en="link_copied.txt" data-done-de="link_kopiert.txt"
+           data-fail-ru="не_вышло_скопировать.err" data-fail-en="copy_failed.err" data-fail-de="kopieren_fehlgeschlagen.err">
+          <svg class="px-ico" viewBox="0 0 9 9" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+    <!-- ============================ ПЕРВЫЙ ЭКРАН ============================ -->
+    <section class="hero">
+
+      <!-- ФОТО: положи свой снимок в assets/photo.jpg (лучше вертикальный) -->
+      <figure class="photo glass window" style="margin:0">
+        <div class="window__bar label">
+          <span>photo.jpg</span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="photo__frame">
+          <span class="photo__placeholder label muted"><span lang="ru">здесь будет фото</span><span lang="en">photo goes here</span><span lang="de">hier kommt ein foto</span></span>
+          <img src="assets/photo.jpg" alt="" data-alt-ru="Фото Полины" data-alt-en="Photo of Polina" data-alt-de="Foto von Polina" onerror="this.remove()">
+          <!-- ГОРОД: плашка в левом нижнем углу фото. Впиши свой город во все три варианта -->
+          <span class="photo__city chip-cyan label"><span lang="ru">г. Казань</span><span lang="en">Kazan</span><span lang="de">Kasan</span></span>
+        </div>
+      </figure>
+
+      <!-- ИМЯ И ФАМИЛИЯ + плашка языка в вырезе -->
+      <div class="name notch notch--tr">
+        <div class="notch__chip chip-cyan lang-switch label" role="group" aria-label="Language">
+          <span class="lang-switch__thumb" aria-hidden="true"></span>
+          <button type="button" data-set-lang="ru">ru</button>
+          <button type="button" data-set-lang="en">en</button>
+          <button type="button" data-set-lang="de">de</button>
+        </div>
+        <div class="name__inner">
+          <!-- путь к папке с резюме (одинаковый на всех языках) -->
+          <p class="name__eyebrow path label muted">C:\<wbr>Users\<wbr>HR\<wbr>Desktop\<wbr>Resume\<wbr>mixedkiw.html</p>
+          <h1 class="name__title label">
+            <span class="name__line"><span lang="ru">Полина</span><span lang="en">Polina</span><span lang="de">Polina</span></span>
+            <span class="name__line"><span lang="ru">Фролова</span><span lang="en">Frolova</span><span lang="de">Frolova</span></span>
+          </h1>
+          <span class="name__cat" aria-hidden="true"></span>
+          <p class="name__role accent"><span lang="ru">смешанныйкив - это я!</span><span lang="en">mixedkiw - it is me!</span><span lang="de">mixedkiw - das bin ich!</span></p>
+        </div>
+      </div>
+
+      <!-- КОНТАКТЫ + СОЦСЕТИ: один блок в форме обратной «Г». Контакты — окно-блокнот в два столбца.
+           Нижняя часть (соцсети) свисает вниз и «откусывает» угол у «о себе».
+           Чтобы добавить контакт или соцсеть — скопируй один <li>…</li>. -->
+      <section class="contacts notch notch--bl" id="contacts">
+        <div class="contacts__main">
+          <h2 class="display block-title title-arrows"><span lang="ru">Контакты</span><span lang="en">Contacts</span><span lang="de">Kontaktbuch</span></h2>
+          <!-- КОНТАКТЫ: окно-блокнот, два столбца. Один контакт = один <li>…</li>, меняй href и текст ссылки -->
+          <div class="note">
+            <div class="note__bar label">
+              <span><span lang="ru">контакты.txt — блокнот</span><span lang="en">contacts.txt — notepad</span><span lang="de">kontaktbuch.txt — editor</span></span>
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="note__menu" aria-hidden="true">
+              <span lang="ru">файл</span><span lang="ru">правка</span><span lang="ru">формат</span><span lang="ru">вид</span><span lang="ru">справка</span>
+              <span lang="en">file</span><span lang="en">edit</span><span lang="en">format</span><span lang="en">view</span><span lang="en">help</span>
+              <span lang="de">datei</span><span lang="de">bearbeiten</span><span lang="de">format</span><span lang="de">ansicht</span><span lang="de">hilfe</span>
+            </div>
+            <!-- два столбца: слева мессенджеры (telegram, vk), справа почта.
+                 Если места мало, правый столбец уходит под левый -->
+            <div class="note__body">
+              <ul class="note__col">
+                <li><span class="note__key">telegram:</span> <a href="https://t.me/mixedkiw" target="_blank" rel="noopener">t.me/mixedkiw</a></li>
+                <li><span class="note__key"><span lang="ru">VK</span><span lang="en">VK</span><span lang="de">VK</span>:</span> <a href="https://vk.com/mixedkiw" target="_blank" rel="noopener">vk.com/mixedkiw</a></li>
+              </ul>
+              <ul class="note__col">
+                <li><span class="note__key"><span lang="ru">почта</span><span lang="en">email</span><span lang="de">e-mail</span>:</span> <a href="mailto:mixedkiwiberries@gmail.com">mixedkiwiberries@gmail.com</a></li>
+              </ul>
+            </div>
+            <div class="note__status" aria-hidden="true">
+              <span><span lang="ru">стр 2, стлб 2</span><span lang="en">ln 2, col 2</span><span lang="de">z 2, sp 2</span></span>
+              <span>utf-8</span>
+            </div>
+          </div>
+        </div>
+        <!-- СОЦСЕТИ: окно-терминал с кодом. Одна соцсеть = одна строка <li class="code__line">…</li>;
+             меняй только href и текст ссылки -->
+        <div class="socials">
+          <div class="term">
+            <div class="term__bar label">
+              <span><span lang="ru">соцсети.js</span><span lang="en">socials.js</span><span lang="de">social-media.js</span></span>
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <ol class="code">
+              <li class="code__line"><span class="tk-kw">const</span> <span class="tk-var">socials</span> <span class="tk-p">= {</span></li>
+              <li class="code__line code__in"><span class="tk-key">telegram</span><span class="tk-p">:</span> <a class="tk-str" href="https://t.me/mixedkiwiberries" target="_blank" rel="noopener">"t.me/mixedkiwiberries"</a><span class="tk-p">,</span></li>
+              <li class="code__line code__in"><span class="tk-key">github</span><span class="tk-p">:</span> <a class="tk-str" href="https://github.com/mixedkiw" target="_blank" rel="noopener">"github.com/mixedkiw"</a><span class="tk-p">,</span></li>
+              <li class="code__line"><span class="tk-p">};</span></li>
+            </ol>
+            <!-- КОММЕНТАРИЙ: появляется в окне соцсетей, только если под ним много пустого места -->
+            <template id="socials-comment"><span lang="ru">// кстати, TOON-формат хранения информации занимает примерно на 20% меньше памяти</span><span lang="en">// by the way, the TOON data format takes up about 20% less memory</span><span lang="de">// übrigens: das TOON-Format zum Speichern von Daten braucht etwa 20&nbsp;% weniger Speicher</span></template>
+          </div>
+        </div>
+      </section>
+
+      <!-- О СЕБЕ: под фото, уступом огибает контакты, кончается вровень с соцсетями -->
+      <section class="about notch notch--tr" aria-labelledby="about-title">
+        <div class="about__inner">
+          <h2 class="display block-title title-arrows about__title" id="about-title"><span lang="ru">О себе</span><span lang="en">About</span><span lang="de">Über mich</span></h2>
+          <div class="about__text">
+            <p lang="ru">Всем привет! Я художник и проджект-менеджер; вы могли запомнить меня по артам с кучей текстур, проектам в Школе&nbsp;21 от Сбера, организации фестивалей и защитам на грантовых конкурсах. Я придерживаюсь ворк-лайф бленда, обязательного ведения таск-трекеров и культивирования локальных мемов.</p>
+            <p lang="en">Hi everyone! I'm an artist and a project manager; you might remember me from my art with tons of textures, projects at Sber's School&nbsp;21, the festivals I've organized and my pitches at grant competitions. I stick to work-life blend, always keeping task trackers up to date and cultivating local memes.</p>
+            <p lang="de">Hallo zusammen! Ich bin Künstlerin und Projektmanagerin; vielleicht kennt ihr mich von meinen Arts mit jeder Menge Texturen, von Projekten an der Schule&nbsp;21 von Sber, von Festivals, die ich organisiert habe, und von meinen Pitches bei Förderwettbewerben. Ich halte mich an Work-Life-Blending, gepflegte Task-Tracker als Pflicht und die Kultivierung lokaler Memes.</p>
+
+            <!-- ссылка на статью о игре «Жизнь» — своя для каждого языка -->
+            <p class="muted" lang="ru">Любопытный факт: для фона этого резюме используется вариация знаменитой игры "Жизнь". Если вам скучно - <a class="text-link" href="https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%B0_%C2%AB%D0%96%D0%B8%D0%B7%D0%BD%D1%8C%C2%BB" target="_blank" rel="noopener">прилагаю ссылку</a> для краткого ознакомления с&nbsp;темой&nbsp;:)</p>
+            <p class="muted" lang="en">Fun fact: the background of this résumé is a variation of the famous Game of Life. If you're bored, <a class="text-link" href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener">here's a link</a> for a quick intro to the topic&nbsp;:)</p>
+            <p class="muted" lang="de">Fun Fact: Der Hintergrund dieses Lebenslaufs ist eine Variante des berühmten Spiels des Lebens. Falls euch langweilig ist – <a class="text-link" href="https://de.wikipedia.org/wiki/Conways_Spiel_des_Lebens" target="_blank" rel="noopener">hier ist ein Link</a> zum kurzen Einlesen&nbsp;:)</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== НАПРАВЛЕНИЯ: ОПЫТ / ОБРАЗОВАНИЕ / НАВЫКИ =====================
+         Плашки переключают панели ниже (сейчас их две; чтобы добавить третью — скопируй <button role="tab"> и соответствующую панель, поменяв номера в id).
+         Открыта по умолчанию та плашка, у которой aria-selected="true"
+         (у её панели НЕТ атрибута hidden, у остальных — есть). -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work-head">
+      <h2 class="display section-title" id="work-title"><span lang="ru">Направления</span><span lang="en">Fields</span><span lang="de">Bereiche</span></h2>
+
+      <div class="tracks" role="tablist">
+        <button class="track-btn" role="tab" id="tab-1" aria-controls="track-1" aria-selected="true" data-hash="project-management">
+          <span class="label"><span lang="ru">проджект-менеджмент</span><span lang="en">project management</span><span lang="de">projekt&shy;management</span></span>
+        </button>
+        <button class="track-btn" role="tab" id="tab-2" aria-controls="track-2" aria-selected="false" data-hash="art">
+          <span class="label"><span lang="ru">арт</span><span lang="en">art</span><span lang="de">kunst</span></span>
+        </button>
+      </div>
+      </div>
+
+      <!-- ─────────────── ПАНЕЛЬ 1 · проджект-менеджмент (открыта по умолчанию) ─────────────── -->
+      <div class="panel" role="tabpanel" id="track-1" aria-labelledby="tab-1">
+
+        <section class="group group--exp glass window">
+          <div class="window__bar label"><h3><span lang="ru">опыт работы</span><span lang="en">experience</span><span lang="de">berufserfahrung</span></h3><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="window__body entries">
+            <!-- ▼ ЗАПИСЬ: копируй весь <article>…</article> -->
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">сентябрь 2026 — по настоящее время</span><span lang="en">september 2026 — present</span><span lang="de">september 2026 — heute</span></span><span><span lang="ru">полная занятость</span><span lang="en">full-time</span><span lang="de">vollzeit</span></span></p>
+              <h4 class="entry__title"><span lang="ru">проджект-менеджер</span><span lang="en">project manager</span><span lang="de">projektmanagerin</span></h4>
+              <p class="entry__place">thehype.news</p>
+              <ul>
+                <li><span lang="ru">вела партнёрство с Bright Data: полный цикл разработки и продвижения решений на базе Bright Data Scraper, включая упаковку AI-native продукта на Web Unlocker</span><span lang="en">led the partnership with Bright Data: the full cycle of developing and promoting solutions built on Bright Data Scraper, including packaging an AI-native product on Web Unlocker</span><span lang="de">leitete die Partnerschaft mit Bright Data: kompletter Zyklus von Entwicklung und Vermarktung von Lösungen auf Basis von Bright Data Scraper, einschließlich der Positionierung eines AI-nativen Produkts auf Web Unlocker</span></li>
+                <li><span lang="ru">вывела охват целевой аудитории на <b class="metric">100k+ пользователей/мес</b> за счёт органического трафика</span><span lang="en">grew target audience reach to <b class="metric">100k+ users/month</b> through organic traffic</span><span lang="de">steigerte die Reichweite in der Zielgruppe durch organischen Traffic auf <b class="metric">100k+ Nutzer/Monat</b></span></li>
+                <li><span lang="ru">провела серию A/B-тестов контента: <b class="metric">медианный прирост целевых метрик +23%</b>, лучший результат — <b class="metric">до +478%</b></span><span lang="en">ran a series of content A/B tests: <b class="metric">median uplift in target metrics +23%</b>, best result <b class="metric">up to +478%</b></span><span lang="de">führte eine Reihe von Content-A/B-Tests durch: <b class="metric">medianer Zuwachs der Zielmetriken +23&nbsp;%</b>, bestes Ergebnis <b class="metric">bis zu +478&nbsp;%</b></span></li>
+              </ul>
+            </article>
+            <!-- ▲ конец записи -->
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">сентябрь 2025 — март 2026</span><span lang="en">september 2025 — march 2026</span><span lang="de">september 2025 — märz 2026</span></span><span><span lang="ru">полная занятость</span><span lang="en">full-time</span><span lang="de">vollzeit</span></span></p>
+              <h4 class="entry__title"><span lang="ru">проджект-менеджер, продукт-менеджер</span><span lang="en">project manager, product manager</span><span lang="de">projektmanagerin, produktmanagerin</span></h4>
+              <p class="entry__place"><span lang="ru">IT-Wellness стартап (NDA)</span><span lang="en">IT wellness startup (NDA)</span><span lang="de">IT-Wellness-Startup (NDA)</span></p>
+              <ul>
+                <li><span lang="ru">занималась сбором требований, спроектировала User Story Map по <b class="metric">3 пользовательским персонам</b> на основе <b class="metric">50-ти глубинных интервью</b>, вела спринты полного цикла разработки&nbsp;ПО</span><span lang="en">gathered requirements, designed a User Story Map for <b class="metric">3 user personas</b> based on <b class="metric">50 in-depth interviews</b>, ran sprints across the full software development cycle</span><span lang="de">erhob Anforderungen, entwarf eine User Story Map für <b class="metric">3 User-Personas</b> auf Basis von <b class="metric">50 Tiefeninterviews</b>, leitete Sprints über den gesamten Softwareentwicklungszyklus</span></li>
+                <li><span lang="ru">спроектировала юнит-экономику: был достигнут <b class="metric">ROI 237% за 6 месяцев</b></span><span lang="en">designed the unit economics: reached <b class="metric">237% ROI in 6 months</b></span><span lang="de">entwickelte die Unit Economics: <b class="metric">237&nbsp;% ROI in 6 Monaten</b> erreicht</span></li>
+                <li><span lang="ru">составила смету и удержала бюджет с <b class="metric">экономией 19,7%</b></span><span lang="en">drew up the cost estimate and kept the budget with <b class="metric">19.7% savings</b></span><span lang="de">erstellte die Kostenschätzung und hielt das Budget mit <b class="metric">19,7&nbsp;% Einsparung</b> ein</span></li>
+                <li><span lang="ru">вела процесс инкрементальной разработки фич и экосистемы, коммуникацию со стейкхолдерами; наняла <b class="metric">4-х специалистов</b> в команду</span><span lang="en">managed incremental development of features and the ecosystem, as well as stakeholder communication; hired <b class="metric">4 specialists</b> for the team</span><span lang="de">steuerte die inkrementelle Entwicklung von Features und des Ökosystems sowie die Stakeholder-Kommunikation; stellte <b class="metric">4 Fachkräfte</b> ins Team ein</span></li>
+              </ul>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">май 2025 — декабрь 2025</span><span lang="en">may 2025 — december 2025</span><span lang="de">mai 2025 — dezember 2025</span></span><span><span lang="ru">проектная занятость</span><span lang="en">project-based</span><span lang="de">projektbasiert</span></span></p>
+              <h4 class="entry__title"><span lang="ru">проджект-менеджер, продукт-менеджер</span><span lang="en">project manager, product manager</span><span lang="de">projektmanagerin, produktmanagerin</span></h4>
+              <p class="entry__place"><span lang="ru">АНО «Молодёжь Южного Урала»</span><span lang="en">non-profit “Youth of the Southern Urals”</span><span lang="de">gemeinnützige Organisation „Jugend des Südurals“</span></p>
+              <ul>
+                <li><span lang="ru">создавала дорожные карты работы площадок в рамках молодёжных фестивалей «Молфест - 2026», «Молфест - 2025», «Большой фестиваль волонтёров», «Друг с Юга Урала», согласовала и реализовала циклы эдьютейнмент-мероприятий: мастер-классы, лектории, иммерсивные игры</span><span lang="en">built roadmaps for venues at youth festivals “Molfest - 2026”, “Molfest - 2025”, “Big Volunteer Festival”, “Friend from the Southern Urals”; coordinated and delivered series of edutainment events: workshops, lecture series, immersive games</span><span lang="de">erstellte Roadmaps für Bereiche auf Jugendfestivals „Molfest - 2026“, „Molfest - 2025“, „Großes Freiwilligenfestival“, „Freund aus dem Südural“; stimmte Reihen von Edutainment-Formaten ab und setzte sie um: Workshops, Vortragsreihen, immersive Spiele</span></li>
+                <li><span lang="ru">систематически защищала проекты на грантовых конкурсах, вела реализацию средств и финансовую отчётность; привлекла <b class="metric">4 гранта на сумму 325 тыс. руб.</b></span><span lang="en">regularly pitched projects at grant competitions, managed spending of the funds and financial reporting; secured <b class="metric">4 grants totalling 325,000 rubles</b></span><span lang="de">verteidigte regelmäßig Projekte bei Förderwettbewerben, verantwortete die Mittelverwendung und Finanzberichte; warb <b class="metric">4 Förderungen in Höhe von 325.000 Rubel</b> ein</span></li>
+              </ul>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">сентябрь 2022 — июнь 2025</span><span lang="en">september 2022 — june 2025</span><span lang="de">september 2022 — juni 2025</span></span><span><span lang="ru">полная занятость</span><span lang="en">full-time</span><span lang="de">vollzeit</span></span></p>
+              <h4 class="entry__title"><span lang="ru">проджект-менеджер, продукт-менеджер</span><span lang="en">project manager, product manager</span><span lang="de">projektmanagerin, produktmanagerin</span></h4>
+              <p class="entry__place"><span lang="ru">Школа развития IT-навыков</span><span lang="en">IT skills school</span><span lang="de">Schule für IT-Kompetenzen</span></p>
+              <ul>
+                <li><span lang="ru">спроектировала систему обучения студентов и подготовки педагогов, рассчитала нагрузку преподавателей; внедрила KPI, повысивший эффективность часа внеклассной работы преподавателя <b class="metric">в 1,75 раза</b></span><span lang="en">designed the student learning and teacher training system, calculated teacher workloads; introduced a KPI that made a teacher's extracurricular hour <b class="metric">1.75× more effective</b></span><span lang="de">konzipierte das Lernsystem für Studierende und die Ausbildung der Lehrkräfte, berechnete die Auslastung der Lehrkräfte; führte eine KPI ein, die die Effizienz einer außerunterrichtlichen Lehrstunde <b class="metric">um das 1,75-Fache</b> steigerte</span></li>
+                <li><span lang="ru">одновременно вела <b class="metric">12 групп студентов</b> и курировала <b class="metric">5 педагогов</b></span><span lang="en">simultaneously ran <b class="metric">12 student groups</b> and supervised <b class="metric">5 teachers</b></span><span lang="de">betreute gleichzeitig <b class="metric">12 Studierendengruppen</b> und <b class="metric">5 Lehrkräfte</b></span></li>
+                <li><span lang="ru">внедрила игровые мета-активности и внутреннюю валюту за академические успехи; <b class="metric">выручка выросла на 15% за 3 месяца</b> относительно базового периода</span><span lang="en">introduced gamified meta-activities and an in-house currency for academic achievements; <b class="metric">revenue grew 15% over 3 months</b> vs. the baseline period</span><span lang="de">führte spielerische Meta-Aktivitäten und eine interne Währung für Lernerfolge ein; <b class="metric">der Umsatz stieg in 3 Monaten um 15&nbsp;%</b> gegenüber dem Basiszeitraum</span></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="group group--edu glass window">
+          <div class="window__bar label"><h3><span lang="ru">образование</span><span lang="en">education</span><span lang="de">ausbildung</span></h3><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="window__body entries">
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">сентябрь 2025 — по настоящее время</span><span lang="en">september 2025 — present</span><span lang="de">september 2025 — heute</span></span></p>
+              <h4 class="entry__title"><span lang="ru">управление и информатика в технических системах</span><span lang="en">control and informatics in technical systems</span><span lang="de">Steuerung und Informatik in technischen Systemen</span></h4>
+              <p class="entry__place"><span lang="ru">бакалавриат</span><span lang="en">bachelor's degree</span><span lang="de">Bachelorstudium</span></p>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">август 2025 — настоящее время</span><span lang="en">august 2025 — present</span><span lang="de">august 2025 — heute</span></span></p>
+              <h4 class="entry__title">Project Management</h4>
+              <p class="entry__place">School 21 (Sber)</p>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">январь 2026 — август 2026</span><span lang="en">january 2026 — august 2026</span><span lang="de">januar 2026 — august 2026</span></span></p>
+              <h4 class="entry__title"><span lang="ru">ивент-менеджер</span><span lang="en">event manager</span><span lang="de">eventmanagerin</span></h4>
+              <p class="entry__place"><span lang="ru">«Игра. Цифра. Искусство»</span><span lang="en">“Play. Digital. Art”</span><span lang="de">„Play. Digital. Art“</span></p>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">сентябрь 2025 — май 2026</span><span lang="en">september 2025 — may 2026</span><span lang="de">september 2025 — mai 2026</span></span></p>
+              <h4 class="entry__title"><span lang="ru">программирование и ИИ на Python</span><span lang="en">programming and AI in Python</span><span lang="de">Programmierung und KI mit Python</span></h4>
+              <p class="entry__place"><span lang="ru">Минцифры, ООО «1T»</span><span lang="en">Ministry of Digital Development, LLC “1T”</span><span lang="de">Ministerium für Digitale Entwicklung, OOO „1T“</span></p>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">май 2025 — декабрь 2025</span><span lang="en">may 2025 — december 2025</span><span lang="de">mai 2025 — dezember 2025</span></span></p>
+              <h4 class="entry__title"><span lang="ru">проджект-менеджмент в рамках образовательной программы «Друг с Юга Урала»</span><span lang="en">project management within the educational programme “Friend from the Southern Urals”</span><span lang="de">Projektmanagement im Rahmen des Bildungsprogramms „Freund aus dem Südural“</span></h4>
+              <p class="entry__place"><span lang="ru">АНО «Молодёжь Южного Урала»</span><span lang="en">non-profit “Youth of the Southern Urals”</span><span lang="de">gemeinnützige Organisation „Jugend des Südurals“</span></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group group--skills glass window">
+          <div class="window__bar label"><h3><span lang="ru">хард-скиллы</span><span lang="en">hard skills</span><span lang="de">hard skills</span></h3><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="window__body">
+            <!-- НАВЫК: --lvl от 1 до 10 = сколько пиксельных сегментов залито -->
+            <ul class="skills">
+              <li class="skill" style="--lvl:9"><span><span lang="ru">коммуникация в команде</span><span lang="en">team communication</span><span lang="de">Teamkommunikation</span></span><span class="skill__level">9/10</span><i class="skill__bar" aria-hidden="true"></i></li>
+              <li class="skill" style="--lvl:8"><span><span lang="ru">ведение спринтов</span><span lang="en">running sprints</span><span lang="de">Sprint-Management</span></span><span class="skill__level">8/10</span><i class="skill__bar" aria-hidden="true"></i></li>
+              <li class="skill" style="--lvl:7"><span><span lang="ru">подготовка отчётности</span><span lang="en">reporting</span><span lang="de">Berichtswesen</span></span><span class="skill__level">7/10</span><i class="skill__bar" aria-hidden="true"></i></li>
+            </ul>
+            <!-- ТЕГИ-ИНСТРУМЕНТЫ без шкалы -->
+            <ul class="tags tools">
+              <li class="tag">jira</li>
+              <li class="tag">holst</li>
+              <li class="tag">miro</li>
+              <li class="tag">confluence</li>
+              <li class="tag">git</li>
+              <li class="tag">obsidian</li>
+              <li class="tag">trello</li>
+              <li class="tag">asana</li>
+              <li class="tag">excel</li>
+              <li class="tag">numpy</li>
+              <li class="tag">sql</li>
+              <li class="tag">google spreadsheets</li>
+              <li class="tag">powerpoint</li>
+              <li class="tag">figma</li>
+              <li class="tag">pixso</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- ─────────────── ПАНЕЛЬ 2 · арт ─────────────── -->
+      <div class="panel" role="tabpanel" id="track-2" aria-labelledby="tab-2" hidden>
+
+        <section class="group group--exp glass window">
+          <div class="window__bar label"><h3><span lang="ru">опыт работы</span><span lang="en">experience</span><span lang="de">berufserfahrung</span></h3><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="window__body entries">
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">январь 2026 — по настоящее время</span><span lang="en">january 2026 — present</span><span lang="de">januar 2026 — heute</span></span><span><span lang="ru">фриланс</span><span lang="en">freelance</span><span lang="de">freelance</span></span></p>
+              <h4 class="entry__title"><span lang="ru">художник</span><span lang="en">artist</span><span lang="de">Künstlerin</span></h4>
+              <p class="entry__place"><span lang="ru">самозанятая</span><span lang="en">self-employed</span><span lang="de">selbstständig</span></p>
+              <ul>
+                <li><span lang="ru">рисую красиво, а некрасиво не рисую</span><span lang="en">i draw things good and i don't draw ungood</span><span lang="de">ich zeichne schön, und unschön zeichne ich nicht</span></li>
+                <li><span lang="ru">сделала этот сайт <b class="metric">за один вечер</b> (откладывала задачу <b class="metric">год</b>)</span><span lang="en">built this website <b class="metric">in one evening</b> (after putting it off for <b class="metric">a year</b>)</span><span lang="de">habe diese Website <b class="metric">an einem Abend</b> gebaut (nachdem ich sie <b class="metric">ein Jahr</b> lang aufgeschoben hatte)</span></li>
+                <li><span lang="ru">отрисовала и подготовила к печати, в т.&nbsp;ч. к резке, гравировке и оттиску <b class="metric">57 позиций мерча</b> в рамках частных проектов</span><span lang="en">drew and prepared <b class="metric">57 merch items</b> for print, including cutting, engraving and embossing, for private projects</span><span lang="de">habe <b class="metric">57 Merch-Artikel</b> für private Projekte gezeichnet und druckfertig gemacht, auch für Schnitt, Gravur und Prägung</span></li>
+                <li><span lang="ru">трачу на полностью отрендеренную картинку в районе <b class="metric">30-ти часов</b> рабочего времени</span><span lang="en">spend around <b class="metric">30 working hours</b> on a fully rendered illustration</span><span lang="de">brauche für ein vollständig gerendertes Bild rund <b class="metric">30 Arbeitsstunden</b></span></li>
+              </ul>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">до января 2026</span><span lang="en">until january 2026</span><span lang="de">bis januar 2026</span></span><span><span lang="ru">фриланс</span><span lang="en">freelance</span><span lang="de">freelance</span></span></p>
+              <h4 class="entry__title"><span lang="ru">художник / графический дизайнер / дизайнер</span><span lang="en">artist / graphic designer / designer</span><span lang="de">Künstlerin / Grafikdesignerin / Designerin</span></h4>
+              <p class="entry__place"><span lang="ru">самозанятая</span><span lang="en">self-employed</span><span lang="de">selbstständig</span></p>
+              <ul>
+                <li><span lang="ru">отрисовала и подготовила к печати серию из <b class="metric">8-ми тематических брелоков</b> для антикафе</span><span lang="en">drew and prepared for print a series of <b class="metric">8 themed keychains</b> for an anti-café</span><span lang="de">habe eine Serie von <b class="metric">8 thematischen Schlüsselanhängern</b> für ein Anti-Café gezeichnet und druckfertig gemacht</span></li>
+                <li><span lang="ru">разработала <b class="metric">6 экранов</b> и адаптивный дизайн для молодёжного проекта</span><span lang="en">designed <b class="metric">6 screens</b> and a responsive layout for a youth project</span><span lang="de">habe <b class="metric">6 Screens</b> und ein responsives Design für ein Jugendprojekt entwickelt</span></li>
+                <li><span lang="ru">отрисовала <b class="metric">4 раскраски</b> для молодёжной программы</span><span lang="en">drew <b class="metric">4 colouring pages</b> for a youth programme</span><span lang="de">habe <b class="metric">4 Malvorlagen</b> für ein Jugendprogramm gezeichnet</span></li>
+                <li><span lang="ru">сделала сайт (и отчёт на <b class="metric">32 слайда</b>) для региональной олимпиады-интенсива по немецкому языку как иностранному</span><span lang="en">made a website (and a <b class="metric">32-slide</b> report) for a regional olympiad and intensive course in German as a foreign language</span><span lang="de">habe eine Website (und einen Bericht mit <b class="metric">32 Folien</b>) für eine regionale Olympiade mit Intensivkurs in Deutsch als Fremdsprache erstellt</span></li>
+                <li><span lang="ru">рисовала фанарты. много</span><span lang="en">drew fan art. a lot</span><span lang="de">habe Fanarts gezeichnet. viele</span></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="group group--edu glass window">
+          <div class="window__bar label"><h3><span lang="ru">образование</span><span lang="en">education</span><span lang="de">ausbildung</span></h3><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="window__body entries">
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">январь 2026 — август 2026</span><span lang="en">january 2026 — august 2026</span><span lang="de">januar 2026 — august 2026</span></span></p>
+              <h4 class="entry__title"><span lang="ru">фотограф, медиатор</span><span lang="en">photographer, mediator</span><span lang="de">Fotografin, Mediatorin</span></h4>
+              <p class="entry__place"><span lang="ru">«Игра. Цифра. Искусство»</span><span lang="en">“Play. Digital. Art”</span><span lang="de">„Play. Digital. Art“</span></p>
+            </article>
+            <article class="entry">
+              <p class="entry__meta label"><span><span lang="ru">сентябрь 2025</span><span lang="en">september 2025</span><span lang="de">september 2025</span></span></p>
+              <h4 class="entry__title"><span lang="ru">веб-дизайнер</span><span lang="en">web designer</span><span lang="de">Webdesignerin</span></h4>
+              <p class="entry__place">yodiz school</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group group--skills glass window">
+          <div class="window__bar label"><h3><span lang="ru">хард-скиллы</span><span lang="en">hard skills</span><span lang="de">hard skills</span></h3><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="window__body">
+            <ul class="skills">
+              <li class="skill" style="--lvl:10"><span><span lang="ru">работа с текстурами</span><span lang="en">working with textures</span><span lang="de">Arbeit mit Texturen</span></span><span class="skill__level">10/10</span><i class="skill__bar" aria-hidden="true"></i></li>
+              <li class="skill" style="--lvl:7"><span><span lang="ru">работа с композицией</span><span lang="en">composition</span><span lang="de">Bildkomposition</span></span><span class="skill__level">7/10</span><i class="skill__bar" aria-hidden="true"></i></li>
+              <li class="skill" style="--lvl:6"><span><span lang="ru">портретное сходство</span><span lang="en">portrait likeness</span><span lang="de">Porträtähnlichkeit</span></span><span class="skill__level">6/10</span><i class="skill__bar" aria-hidden="true"></i></li>
+            </ul>
+            <ul class="tags tools">
+              <li class="tag"><span lang="ru">clip studio — рисование и анимация</span><span lang="en">clip studio — drawing and animation</span><span lang="de">clip studio — Zeichnen und Animation</span></li>
+              <li class="tag"><span lang="ru">coreldraw — вектор и подготовка к печати</span><span lang="en">coreldraw — vector and print prep</span><span lang="de">coreldraw — Vektor und Druckvorstufe</span></li>
+              <li class="tag"><span lang="ru">claude — вёрстка веба</span><span lang="en">claude — web markup</span><span lang="de">claude — Web-Markup</span></li>
+              <li class="tag"><span lang="ru">никакого ИИ в рисовании</span><span lang="en">no AI in my drawings</span><span lang="de">keine KI beim Zeichnen</span></li>
+              <li class="tag">figma</li>
+              <li class="tag">pixso</li>
+              <li class="tag">powerpoint</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+    </section>
+    </main>
+
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
